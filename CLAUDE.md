@@ -24,6 +24,7 @@ Health check once running: `curl localhost:8080/actuator/health`
 
 ## Conventions
 
+- **Never modify anything unless the user specifically requests that change.** This includes code, build files, notes, this file and the progress log. Explain, suggest and ask first. Answering a question or reporting a result is not a request to edit.
 - Version control is handled by the user. Do not commit, branch or tag unless asked.
 - The user is learning: explain what and why as you go, rather than only generating code.
 - Spring Boot 4 renamed and split some starters (e.g. `spring-boot-starter-webmvc`) and uses Jackson 3 (`tools.jackson.*`). Check coordinates before assuming older names.
@@ -42,8 +43,8 @@ Update this at the end of each session: what was done, what is in flight, what i
   - Converted `application.properties` to `application.yml`
   - Added this file
 - **M1 still open:**
-  - [ ] Run the app and hit `/actuator/health`
-  - [ ] Logging: per-profile config (`dev` readable, `prod` JSON)
+  - [x] Run the app and hit `/actuator/health` (status UP, groups: liveness, readiness)
+  - [x] Logging: per-profile config (`dev` readable, `prod` JSON)
   - [ ] Custom `HealthIndicator`; choose exposed Actuator endpoints
   - [ ] Kotlin plugin experiment: break `kotlin-spring` on purpose and note what fails
   - [ ] Null-safety check in controllers and config

@@ -1,3 +1,24 @@
 spring:
   application:
     name: Bookstore
+  profiles:
+    default: dev
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+logging:
+  level:
+    com.example.bookstore: DEBUG
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+logging:
+  level:
+    com.example.bookstore: INFO
+  structured:
+    format:
+      console: logstash
